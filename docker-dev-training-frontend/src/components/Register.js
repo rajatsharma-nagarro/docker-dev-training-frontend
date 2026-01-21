@@ -9,14 +9,23 @@ export default function Register() {
         setForm({ ...form, [e.target.name]: e.target.value });
 
     const handleSubmit = async (e) => {
-        e.preventDefault();
-        try {
-            await registerUser(form);
+    e.preventDefault();
+    try {
+        const response = await registerUser(form);
+        if (response.data && response.data.message) {
+            setMsg(response.data.message);
+        } else {
             setMsg("Registration successful!");
-        } catch {
+        }
+    } catch (error) {
+        if (error.response && error.response.data && error.response.data.message) {
+            setMsg(error.response.data.message);
+        } else {
             setMsg("Registration failed.");
         }
-    };
+    }
+};
+
 
     return (
         <form onSubmit={handleSubmit}>
