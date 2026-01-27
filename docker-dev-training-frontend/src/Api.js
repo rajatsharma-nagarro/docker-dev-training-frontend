@@ -1,5 +1,5 @@
 import axios from "axios";
-const API_BASE = "http://localhost:8095/api/user/v1";
+const API_BASE = "http://localhost:8080/api/user/v1";
 
 export const registerUser = (data) =>
     axios.post(`${API_BASE}`, data);
