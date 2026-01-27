@@ -14,7 +14,7 @@ export default function Login() {
             const res = await loginUser(form);
             console.log(res.data);
             
-            setMsg(res.data === true ? "Login successful!" : "Invalid credentials.");
+            setMsg(res.data === true ? "Login successfull!" : "Invalid credentials.");
         } catch {
             setMsg("Login failed.");
         }
