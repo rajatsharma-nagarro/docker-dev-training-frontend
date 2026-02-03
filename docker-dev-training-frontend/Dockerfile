@@ -1,18 +1,35 @@
-# Use Node.js for building and running the app
-FROM node:18
+# ---- Build Stage ----
+# Use official Node.js image to build the React app
+FROM node:18 AS build
 
-# Set working directory
+# Set working directory for build
 WORKDIR /app
 
 # Copy package files and install dependencies
 COPY package*.json ./
 RUN npm install
 
-# Copy the rest of the app source
+# Copy the rest of the app source code
 COPY . .
 
-# Expose the React dev server port
-EXPOSE 3000
+# Build the React app for production
+RUN npm run build
 
-# Start the development server
-CMD ["npm", "start"]
+# ---- Runtime Stage ----
+# Use Nginx to serve the static build files
+FROM nginx:1.25-alpine
+
+# Set maintainer label
+LABEL maintainer="RajatSharma"
+
+# Remove default Nginx static assets
+RUN rm -rf /usr/share/nginx/html/*
+
+# Copy built React app from build stage
+COPY --from=build /app/build /usr/share/nginx/html
+
+# Expose port 3000 (optional, but default Nginx uses 80)
+EXPOSE 80
+
+# Start Nginx server
+CMD ["nginx", "-g", "daemon off;"]
